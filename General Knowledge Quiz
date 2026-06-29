@@ -1,0 +1,85 @@
+# ====================================
+# GENERAL KNOWLEDGE QUIZ
+# DecodeLabs - Project 4
+# ====================================
+
+score = 0
+
+questions = [
+    {
+        "question": "1. What is the capital of India?",
+        "options": ["A. Mumbai", "B. New Delhi", "C. Chennai", "D. Kolkata"],
+        "answer": "B"
+    },
+    {
+        "question": "2. Which planet is known as the Red Planet?",
+        "options": ["A. Earth", "B. Jupiter", "C. Mars", "D. Venus"],
+        "answer": "C"
+    },
+    {
+        "question": "3. Who developed Python Programming Language?",
+        "options": ["A. Dennis Ritchie", "B. James Gosling", "C. Guido van Rossum", "D. Elon Musk"],
+        "answer": "C"
+    },
+    {
+        "question": "4. Which is the largest ocean in the world?",
+        "options": ["A. Atlantic Ocean", "B. Arctic Ocean", "C. Pacific Ocean", "D. Indian Ocean"],
+        "answer": "C"
+    },
+    {
+        "question": "5. Which keyword is used to define a function in Python?",
+        "options": ["A. function", "B. define", "C. def", "D. func"],
+        "answer": "C"
+    }
+]
+
+print("=" * 45)
+print("      GENERAL KNOWLEDGE QUIZ")
+print("=" * 45)
+
+name = input("Enter your name: ")
+
+print(f"\nWelcome {name}! Let's start the quiz.\n")
+
+for q in questions:
+
+    print(q["question"])
+
+    for option in q["options"]:
+        print(option)
+
+    while True:
+        user_answer = input("Enter your answer (A/B/C/D): ").upper()
+
+        if user_answer in ["A", "B", "C", "D"]:
+            break
+        else:
+            print("❌ Invalid input. Please enter A, B, C or D.")
+
+    if user_answer == q["answer"]:
+        print("✅ Correct!\n")
+        score += 1
+    else:
+        print(f"❌ Wrong! Correct Answer: {q['answer']}\n")
+
+print("=" * 45)
+print("            QUIZ COMPLETED")
+print("=" * 45)
+
+print(f"Name : {name}")
+print(f"Score: {score}/{len(questions)}")
+
+percentage = (score / len(questions)) * 100
+
+print(f"Percentage: {percentage:.2f}%")
+
+if percentage >= 80:
+    print("🏆 Excellent!")
+elif percentage >= 60:
+    print("👍 Good Job!")
+elif percentage >= 40:
+    print("🙂 Keep Practicing!")
+else:
+    print("📚 Study More and Try Again!")
+
+print("\nThank you for playing!")
